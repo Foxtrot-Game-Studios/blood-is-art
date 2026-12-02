@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://bxkxem8cjqqfm"]
+
+[ext_resource type="Script" uid="uid://cuo8rolfi46b2" path="res://world/scripts/waypoint.gd" id="1_gi2j3"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_niml6"]
+height = 4.0
+radius = 3.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_kxa2d"]
+top_radius = 0.25
+bottom_radius = 0.25
+
+[sub_resource type="PrismMesh" id="PrismMesh_ikmfe"]
+size = Vector3(3, 1.75, 3.5)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_eisjl"]
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.75
+
+[sub_resource type="TorusMesh" id="TorusMesh_nlss4"]
+inner_radius = 0.4
+outer_radius = 0.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_nlss4"]
+top_radius = 0.55
+height = 0.9
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_65od5"]
+height = 6.640869
+radius = 1.75
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_tspd8"]
+data = PackedVector3Array(0, 0.875, 1.75, 1.5, -0.875, 1.75, -1.5, -0.875, 1.75, 0, 0.875, -1.75, -1.5, -0.875, -1.75, 1.5, -0.875, -1.75, 0, 0.875, 1.75, 0, 0.875, -1.75, 1.5, -0.875, 1.75, 0, 0.875, -1.75, 1.5, -0.875, -1.75, 1.5, -0.875, 1.75, 0, 0.875, -1.75, 0, 0.875, 1.75, -1.5, -0.875, -1.75, 0, 0.875, 1.75, -1.5, -0.875, 1.75, -1.5, -0.875, -1.75, -1.5, -0.875, 1.75, 1.5, -0.875, 1.75, -1.5, -0.875, -1.75, 1.5, -0.875, 1.75, 1.5, -0.875, -1.75, -1.5, -0.875, -1.75)
+
+[node name="Waypoint" type="StaticBody3D" unique_id=1110121200]
+script = ExtResource("1_gi2j3")
+
+[node name="activation" type="Area3D" parent="." unique_id=1411747147]
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="activation" unique_id=196032228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("CylinderShape3D_niml6")
+
+[node name="well" type="CSGCylinder3D" parent="activation" unique_id=1043941413]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+radius = 1.75
+height = 5.0
+sides = 64
+
+[node name="hole" type="CSGCylinder3D" parent="activation/well" unique_id=1205851555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.413, 0)
+operation = 2
+radius = 1.0
+height = 4.175
+sides = 32
+
+[node name="pole1" type="MeshInstance3D" parent="activation" unique_id=102651605]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, -1.375)
+mesh = SubResource("CylinderMesh_kxa2d")
+
+[node name="pole2" type="MeshInstance3D" parent="activation" unique_id=1184866617]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 1.375)
+mesh = SubResource("CylinderMesh_kxa2d")
+
+[node name="roof" type="MeshInstance3D" parent="activation" unique_id=1237911472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+mesh = SubResource("PrismMesh_ikmfe")
+
+[node name="rope" type="MeshInstance3D" parent="activation" unique_id=1722840644]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 0)
+mesh = SubResource("CylinderMesh_eisjl")
+
+[node name="handle" type="MeshInstance3D" parent="activation" unique_id=1977245931]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 2.05, 0)
+mesh = SubResource("TorusMesh_nlss4")
+
+[node name="bucket" type="MeshInstance3D" parent="activation" unique_id=50880285]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6556349, 0)
+mesh = SubResource("CylinderMesh_nlss4")
+
+[node name="well collision" type="CollisionShape3D" parent="." unique_id=1177700158]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.17636466, 0)
+shape = SubResource("CylinderShape3D_65od5")
+
+[node name="roof collision" type="CollisionShape3D" parent="." unique_id=518678074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+shape = SubResource("ConcavePolygonShape3D_tspd8")
+
+[connection signal="body_entered" from="activation" to="." method="_on_body_entered"]

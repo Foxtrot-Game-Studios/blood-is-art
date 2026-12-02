@@ -14,6 +14,8 @@ var weapon_scene = preload("../scenes/weapon.tscn")
 @onready var collision_shape_3d: CollisionShape3D = $CollisionShape3D
 @onready var mesh_instance_3d: MeshInstance3D = $"MeshInstance3D"
 
+@onready var map := $Map
+
 #inventory 
 @onready var inventory_controller = %InventoryController/CanvasLayer/InventoryUI
 
@@ -49,6 +51,20 @@ func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	player_pos = global_position
 	collision_shape_max_height = collision_shape_3d.shape.height
+
+func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed("map"):
+		if not map.visible:
+			map.visible = true
+			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+		else:
+			map.visible = false
+			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	
+	if Input.is_action_just_pressed("ui_cancel") and map.visible:
+		map.visible = false
+		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+		get_viewport().set_input_as_handled()
 
 func _physics_process(delta: float) -> void:
 	var input_dir := Input.get_vector("strafe_left", "strafe_right", "forward", "backward")
