@@ -16,7 +16,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 config/name="Blood is Art"
 run/main_scene="uid://cy52np4nn4qxu"
-config/features=PackedStringArray("4.7", "GL Compatibility")
+config/features=PackedStringArray("4.7")
 config/icon="res://icon.svg"
 <<<<<<<HEADrun/main_scene="uid://ccxam0svr5614"
 
@@ -28,7 +28,9 @@ FadeAnimation="*res://world/scenes/fade.tscn"
 
 [dialogic]
 
-directories/dch_directory={}
+directories/dch_directory={
+"testCharacter": "res://testCharacter.dch"
+}
 directories/dtl_directory={
 "timeline": "res://timelines/timeline.dtl"
 }
@@ -81,7 +83,7 @@ jump={
 }
 left_click={
 "deadzone": 0.2,
-"events": [Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":1,"position":Vector2(245, 15),"global_position":Vector2(254, 63),"factor":1.0,"button_index":1,"canceled":false,"pressed":true,"double_click":false,"script":null)
+"events": [Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":1,"position":Vector2(731, 42),"global_position":Vector2(750, 138),"factor":1.0,"button_index":1,"canceled":false,"pressed":true,"double_click":false,"script":null)
 ]
 }
 left_shift={
