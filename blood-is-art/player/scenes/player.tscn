@@ -9,6 +9,7 @@
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_kqu6x"]
 
 [node name="Player" type="CharacterBody3D" unique_id=675215267 groups=["player"]]
+collision_layer = 9
 script = ExtResource("1_t0cpu")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1102084816 groups=["player"]]
@@ -45,6 +46,7 @@ transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 1.
 [node name="Marker3D" type="Marker3D" parent="." unique_id=1114711362 groups=["player"]]
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1683967603 groups=["player"]]
+collision_layer = 9
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Area3D" unique_id=1954613037 groups=["player"]]
 shape = SubResource("CapsuleShape3D_rkbax")

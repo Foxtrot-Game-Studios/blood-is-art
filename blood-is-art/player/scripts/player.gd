@@ -188,5 +188,5 @@ func hurt(dmg: int):
 
 
 func _on_area_3d_area_entered(area: Area3D) -> void:
-	if(area.collision_layer & 5):
+	if(area.collision_layer & 16):
 		hurt(2)
