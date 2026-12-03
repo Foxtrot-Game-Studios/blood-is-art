@@ -38,6 +38,12 @@ var sprinting: bool = false
 var sprint_boost: Vector3 = Vector3.ZERO
 var last_movement: Vector2 = Vector2.ZERO
 
+const START_HEALTH: int = 100
+
+var health: int = 100
+var max_health: int = 100
+
+
 func _enter_tree() -> void:
 	globals.player = self
 
@@ -49,6 +55,7 @@ func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	player_pos = global_position
 	collision_shape_max_height = collision_shape_3d.shape.height
+	
 
 func _physics_process(delta: float) -> void:
 	var input_dir := Input.get_vector("strafe_left", "strafe_right", "forward", "backward")
@@ -174,3 +181,12 @@ func dropItem() -> void: #j key
 	tween.tween_property(dropped_weapon, "scale", target_scale, 0.5)\
 		.set_trans(Tween.TRANS_QUAD)\
 		.set_ease(Tween.EASE_OUT)
+		
+func hurt(dmg: int):
+	health -= dmg
+	$SpringArm3D/Camera3D/UI/TempHealth.text = "healt: %d/%d" % [health, max_health]
+
+
+func _on_area_3d_area_entered(area: Area3D) -> void:
+	if(area.collision_layer & 5):
+		hurt(2)

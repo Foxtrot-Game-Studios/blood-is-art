@@ -24,6 +24,21 @@ spring_length = 5.0
 
 [node name="Camera3D" type="Camera3D" parent="SpringArm3D" unique_id=1441334681 groups=["player"]]
 
+[node name="UI" type="Control" parent="SpringArm3D/Camera3D" unique_id=141801496]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TempHealth" type="Label" parent="SpringArm3D/Camera3D/UI" unique_id=2081443173]
+layout_mode = 0
+offset_left = 880.0
+offset_top = 29.0
+offset_right = 1113.0
+offset_bottom = 98.0
+theme_override_font_sizes/font_size = 50
+text = "healt: 3/3"
+
 [node name="Weapon" parent="." unique_id=325779242 groups=["player"] instance=ExtResource("2_t0cpu")]
 transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 1.120877, 0, 0)
 
@@ -36,3 +51,5 @@ shape = SubResource("CapsuleShape3D_rkbax")
 
 [node name="InventoryController" parent="." unique_id=288943968 instance=ExtResource("3_8h4do")]
 unique_name_in_owner = true
+
+[connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]
