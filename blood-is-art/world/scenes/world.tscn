@@ -26,6 +26,12 @@ corner_radius_top_right = 999
 corner_radius_bottom_right = 999
 corner_radius_bottom_left = 999
 
+[sub_resource type="PrismMesh" id="PrismMesh_dfv1y"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pyd0y"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dfv1y"]
+
 [node name="World" type="Node3D" unique_id=1271889774]
 script = ExtResource("1_576h8")
 
@@ -83,3 +89,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6802921, 2.6382952, -14.32
 [node name="Dummy" parent="." unique_id=1845921037 instance=ExtResource("8_0sksf")]
 
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
+[connection signal="area_entered" from="Big Evil Spike/Area3D" to="." method="_on_area_3d_area_entered"]
