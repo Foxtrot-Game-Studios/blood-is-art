@@ -183,6 +183,7 @@ func dropItem() -> void: #j key
 		.set_ease(Tween.EASE_OUT)
 		
 func hurt(dmg: int):
+	print("ow!")
 	health -= dmg
 	$SpringArm3D/Camera3D/UI/TempHealth.text = "healt: %d/%d" % [health, max_health]
 
