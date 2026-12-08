@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://btag5ny2y747i" path="res://player/scenes/weapon.tscn" id="2_t0cpu"]
 [ext_resource type="PackedScene" uid="uid://p8i4w7oa2kml" path="res://player/inventory/inventory.tscn" id="3_8h4do"]
 [ext_resource type="Script" uid="uid://c8q7q4gifye4d" path="res://world/scripts/minimap_camera.gd" id="4_rclgo"]
+[ext_resource type="Script" uid="uid://dc4wo2u2cc7t1" path="res://player/scripts/map_camera.gd" id="5_87uja"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rkbax"]
 
@@ -96,4 +97,4 @@ render_target_update_mode = 0
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 20, 0)
 projection = 1
 size = 25.0
-script = ExtResource("4_rclgo")
+script = ExtResource("5_87uja")
