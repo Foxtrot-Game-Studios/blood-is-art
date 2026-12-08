@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://yjkq324qvclt" path="res://world/scripts/world.gd" id="1_576h8"]
 [ext_resource type="Texture2D" uid="uid://btibfiwo82eo1" path="res://test.png" id="1_rf5xd"]
 [ext_resource type="PackedScene" uid="uid://ccxam0svr5614" path="res://player/scenes/player.tscn" id="2_jvmqm"]
+[ext_resource type="PackedScene" uid="uid://clkqyadv3pkpk" path="res://world/scenes/chest_interactable.tscn" id="3_dilqi"]
 [ext_resource type="PackedScene" uid="uid://djfek3uyfc67c" path="res://player/scenes/testNPC.tscn" id="4_jvmqm"]
 [ext_resource type="PackedScene" uid="uid://dy1yebe5adiev" path="res://world/scenes/testBuilding.tscn" id="5_65od5"]
 [ext_resource type="Texture2D" uid="uid://boeiggj0cxjlu" path="res://icon.svg" id="6_1qa1k"]
@@ -30,6 +31,9 @@ mesh = SubResource("BoxMesh_p1u0j")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=894425409]
 shape = SubResource("BoxShape3D_g312j")
+
+[node name="ChestInteractable" parent="StaticBody3D" unique_id=761965283 instance=ExtResource("3_dilqi")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 4.747035, 1.5973358, 7.8745456)
 
 [node name="Player" parent="." unique_id=675215267 instance=ExtResource("2_jvmqm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
