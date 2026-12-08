@@ -2,9 +2,7 @@ extends Node3D
 
 @onready var blood := $Decal
 @onready var dummy := $Dummy
-		
-@onready var blood = $Decal
-@onready var dummy = $Dummy
+
 @onready var player = $Player
 
 func _ready() -> void:
