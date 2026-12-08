@@ -25,6 +25,7 @@ corner_radius_bottom_right = 100
 corner_radius_bottom_left = 100
 
 [node name="Player" type="CharacterBody3D" unique_id=675215267 groups=["player"]]
+collision_layer = 9
 script = ExtResource("1_t0cpu")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1102084816 groups=["player"]]
@@ -40,12 +41,28 @@ spring_length = 5.0
 
 [node name="Camera3D" type="Camera3D" parent="SpringArm3D" unique_id=1441334681 groups=["player"]]
 
+[node name="UI" type="Control" parent="SpringArm3D/Camera3D" unique_id=141801496]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TempHealth" type="Label" parent="SpringArm3D/Camera3D/UI" unique_id=2081443173]
+layout_mode = 0
+offset_left = 880.0
+offset_top = 29.0
+offset_right = 1113.0
+offset_bottom = 98.0
+theme_override_font_sizes/font_size = 50
+text = "healt: 3/3"
+
 [node name="Weapon" parent="." unique_id=325779242 groups=["player"] instance=ExtResource("2_t0cpu")]
 transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 1.120877, 0, 0)
 
 [node name="Marker3D" type="Marker3D" parent="." unique_id=1114711362 groups=["player"]]
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1683967603 groups=["player"]]
+collision_layer = 9
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Area3D" unique_id=1954613037 groups=["player"]]
 shape = SubResource("CapsuleShape3D_rkbax")
@@ -98,3 +115,4 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 2
 projection = 1
 size = 25.0
 script = ExtResource("5_87uja")
+[connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]

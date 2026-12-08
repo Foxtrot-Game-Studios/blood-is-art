@@ -37,6 +37,12 @@ var sprinting: bool = false
 var sprint_boost: Vector3 = Vector3.ZERO
 var movement_disabled: bool = false
 
+const START_HEALTH: int = 100
+
+var health: int = 100
+var max_health: int = 100
+
+
 func _enter_tree() -> void:
 	globals.player = self
 
@@ -48,6 +54,7 @@ func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	player_pos = global_position
 	collision_shape_max_height = collision_shape_3d.shape.height
+	
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("map"):
@@ -190,3 +197,13 @@ func toggle_map() -> void:
 		movement_disabled = false
 		map.visible = false
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+		
+func hurt(dmg: int):
+	print("ow!")
+	health -= dmg
+	$SpringArm3D/Camera3D/UI/TempHealth.text = "healt: %d/%d" % [health, max_health]
+
+
+func _on_area_3d_area_entered(area: Area3D) -> void:
+	if(area.collision_layer & 16):
+		hurt(2)

@@ -129,6 +129,14 @@ map={
 
 3d_physics/layer_6="clickable on map"
 
+[layer_names]
+
+3d_physics/layer_1="Physical Things"
+3d_physics/layer_2="Enemy"
+3d_physics/layer_3="Enemy Hurters"
+3d_physics/layer_4="Player"
+3d_physics/layer_5="Player Hurters"
+
 [rendering]
 
 renderer/rendering_method.mobile="forward_plus"
