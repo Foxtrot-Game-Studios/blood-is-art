@@ -10,4 +10,4 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	size = camera_size
-	global_position = Vector3(player.global_position.x, player.global_position.y + camera_height, player.global_position.z)
+	position = Vector3(player.global_position.x, player.global_position.y + camera_height, player.global_position.z)

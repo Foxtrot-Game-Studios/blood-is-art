@@ -1,5 +1,8 @@
 extends Node3D
 
+@onready var blood := $Decal
+@onready var dummy := $Dummy
+		
 @onready var blood = $Decal
 @onready var dummy = $Dummy
 @onready var player = $Player
@@ -7,6 +10,9 @@ extends Node3D
 func _ready() -> void:
 	dummy.hurt.connect(_on_hurt)
 
+func _process(_delta: float) -> void:
+	pass
+	
 func _on_hurt():
 	print("yeowch")
 	var newBlood = blood.duplicate()
