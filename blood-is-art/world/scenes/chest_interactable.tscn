@@ -35,6 +35,11 @@ visible = false
 billboard = 1
 text = "Press e to interact"
 
+[node name="Label3D2" type="Label3D" parent="." unique_id=2039236559]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2821469, 0)
+billboard = 1
+text = "Chest Here"
+
 [node name="Marker3D" type="Marker3D" parent="." unique_id=1117951562]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0604286, 0)
 
