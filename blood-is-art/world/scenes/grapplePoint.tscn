@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://x1kebd0378v8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gv8k4"]
+transparency = 1
+albedo_color = Color(0.3882353, 0.7490196, 0.2627451, 0.37254903)
+
+[sub_resource type="SphereMesh" id="SphereMesh_23g4j"]
+material = SubResource("StandardMaterial3D_gv8k4")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_7rmln"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_23g4j"]
+
+[node name="Node3D" type="Node3D" unique_id=470790915]
+transform = Transform3D(2.0541754, 0, 0, 0, 1.559292, 0, 0, 0, 0.12812543, 0, 0, 0)
+
+[node name="Area3D" type="Area3D" parent="." unique_id=182548063]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Area3D" unique_id=1604046787]
+mesh = SubResource("SphereMesh_23g4j")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=706177774]
+shape = SubResource("SphereShape3D_7rmln")
+
+[node name="Area3D2" type="Area3D" parent="." unique_id=829307829 groups=["grapplePoints"]]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D2" unique_id=47633711]
+shape = SubResource("SphereShape3D_23g4j")
+
+[connection signal="input_event" from="Area3D" to="Area3D" method="_on_input_event"]
+[connection signal="mouse_entered" from="Area3D" to="Area3D" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Area3D" to="Area3D" method="_on_mouse_exited"]
