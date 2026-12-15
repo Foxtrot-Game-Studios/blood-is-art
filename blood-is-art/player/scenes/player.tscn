@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://p8i4w7oa2kml" path="res://player/inventory/inventory.tscn" id="3_8h4do"]
 [ext_resource type="Script" uid="uid://c8q7q4gifye4d" path="res://world/scripts/minimap_camera.gd" id="4_rclgo"]
 [ext_resource type="Script" uid="uid://dc4wo2u2cc7t1" path="res://player/scripts/map_camera.gd" id="5_87uja"]
+[ext_resource type="Script" uid="uid://bd0u3divxtkve" path="res://player/scenes/sight.gd" id="6_tn8gd"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rkbax"]
 
@@ -54,6 +55,16 @@ collision_mask = 2
 spring_length = 5.0
 
 [node name="Camera3D" type="Camera3D" parent="SpringArm3D" unique_id=1441334681 groups=["player"]]
+
+[node name="grapplingTimer" type="Timer" parent="SpringArm3D/Camera3D" unique_id=194130255]
+wait_time = 2.0
+
+[node name="RayCast3D" type="RayCast3D" parent="SpringArm3D/Camera3D" unique_id=1694252760]
+transform = Transform3D(50, 0, 0, 0, 50, 0, 0, 0, 1, 0, 1.1181724, -3)
+target_position = Vector3(0, 0, -25)
+collide_with_areas = true
+collide_with_bodies = false
+script = ExtResource("6_tn8gd")
 
 [node name="UI" type="Control" parent="SpringArm3D/Camera3D" unique_id=141801496]
 layout_mode = 3

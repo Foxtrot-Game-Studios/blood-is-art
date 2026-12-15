@@ -8,17 +8,11 @@
 
 config_version=5
 
-[animation]
-
-compatibility/default_parent_skeleton_in_mesh_instance_3d=true
-
 [application]
 
-config/name="Blood is Art"
 run/main_scene="uid://cy52np4nn4qxu"
 config/features=PackedStringArray("4.7")
 config/icon="res://icon.svg"
-<<<<<<<HEADrun/main_scene="uid://ccxam0svr5614"
 
 [autoload]
 
