@@ -1,24 +1,26 @@
 extends CharacterBody3D
+@onready var collision_shape: CollisionShape3D = $CollisionShape3D
+@onready var mesh: MeshInstance3D = $MeshInstance3D
+
 @onready var player_camera: Camera3D = $SpringArm3D/Camera3D
 @onready var spring_arm: SpringArm3D = $SpringArm3D
-@onready var weapon: StaticBody3D = $Weapon
-@onready var weaponBladeCollision: CollisionShape3D = $Weapon/BladeCollision
-@onready var weaponTipCollision: CollisionShape3D = $Weapon/TipCollision
+
+@onready var weapon: StaticBody3D = mesh.get_node("Weapon")
+@onready var weaponBladeCollision: CollisionShape3D = weapon.get_node("BladeCollision")
+@onready var weaponTipCollision: CollisionShape3D = weapon.get_node("TipCollision")
+@onready var weaponHitBox: Area3D = weapon.get_node("AttackHitbox")
 @onready var marker: Marker3D = $Marker3D
-@onready var weaponHitBox: Area3D = $Weapon/AttackHitbox
+
 @onready var ground : StaticBody3D = $"../StaticBody3D"
-
-var player_pos: Vector3
-var weapon_scene = preload("../scenes/weapon.tscn")
-
-@onready var collision_shape_3d: CollisionShape3D = $CollisionShape3D
-@onready var mesh_instance_3d: MeshInstance3D = $MeshInstance3D
 
 @onready var map := $Map
 @onready var map_camera := $Map/SubViewportContainer/SubViewport/MapCamera
 
 #inventory 
 @onready var inventory_controller = %InventoryController/CanvasLayer/InventoryUI
+
+var player_pos: Vector3
+var weapon_scene = preload("../scenes/weapon.tscn")
 
 const SPEED: float = 10.0
 const FRICTION: float = 8.0
@@ -31,6 +33,11 @@ const SPRINT_ACCEL: float = 17.0
 const ROLL_HITBOX_HEIGHT: float = 1.0
 
 const CAM_SENS: float = 0.005
+
+const TURN_SPEED: float = 7.0
+
+var locked_cam: bool = true
+var is_dragging: bool = false
 
 var collision_shape_max_height: float
 var sprinting: bool = false
@@ -51,12 +58,21 @@ func _exit_tree() -> void:
 		globals.player = null
 
 func _ready() -> void:
-	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	if locked_cam:
+		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	else:
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	player_pos = global_position
-	collision_shape_max_height = collision_shape_3d.shape.height
-	
+	collision_shape_max_height = collision_shape.shape.height
 
 func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed("toggle_locked_cam"):
+		locked_cam = not locked_cam
+		if locked_cam:
+			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+		else:
+			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	
 	if Input.is_action_just_pressed("map"):
 		toggle_map()
 	
@@ -68,10 +84,17 @@ func _process(_delta: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	var input_dir := Input.get_vector("strafe_left", "strafe_right", "forward", "backward")
-	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	var direction := (spring_arm.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	var target_rot := atan2(-direction.x, -direction.z)
 	
+	if locked_cam:
+		mesh.rotation.y = globals.lerpcap(mesh.rotation.y, spring_arm.rotation.y, TURN_SPEED * delta, true)
+	else:
+		if direction.length() > 0.0:
+			mesh.rotation.y = globals.lerpcap(mesh.rotation.y, target_rot, TURN_SPEED * delta, true)
+		
 	if not sprinting:
-		if not movement_disabled and direction:
+		if not movement_disabled and direction.length() > 0.0:
 			velocity.x = globals.lerpcap(velocity.x, direction.x * SPEED, VELOCITY_CHANGE * delta)
 			velocity.z = globals.lerpcap(velocity.z, direction.z * SPEED, VELOCITY_CHANGE * delta)
 		elif is_on_floor():
@@ -84,16 +107,16 @@ func _physics_process(delta: float) -> void:
 	if not sprinting:
 		if not movement_disabled and Input.is_action_just_pressed("left_shift"):
 			sprinting = true
-			sprint_boost = -global_transform.basis.z.normalized() * SPRINT_VELOCITY
-		elif collision_shape_3d.shape.height < collision_shape_max_height:
-			collision_shape_3d.shape.height = globals.lerpcap(collision_shape_3d.shape.height, collision_shape_max_height, SPRINT_ACCEL * delta)
+			sprint_boost = (-spring_arm.basis.z if locked_cam else Vector3(direction.x, 0.0, direction.z)).normalized() * SPRINT_VELOCITY
+		elif collision_shape.shape.height < collision_shape_max_height:
+			collision_shape.shape.height = globals.lerpcap(collision_shape.shape.height, collision_shape_max_height, SPRINT_ACCEL * delta)
 	
 	if sprinting:
 		sprint_boost = globals.lerpcap(sprint_boost, Vector3.ZERO, SPRINT_ACCEL * delta)
 		
-		var new_collision_height = globals.lerpcap(collision_shape_3d.shape.height, ROLL_HITBOX_HEIGHT, SPRINT_ACCEL * delta)
-		global_position.y -= collision_shape_3d.shape.height - new_collision_height
-		collision_shape_3d.shape.height = new_collision_height
+		var new_collision_height = globals.lerpcap(collision_shape.shape.height, ROLL_HITBOX_HEIGHT, SPRINT_ACCEL * delta)
+		global_position.y -= collision_shape.shape.height - new_collision_height
+		collision_shape.shape.height = new_collision_height
 		
 		velocity += sprint_boost
 		if sprint_boost.is_zero_approx():
@@ -106,21 +129,31 @@ func _physics_process(delta: float) -> void:
 	if velocity.is_zero_approx():
 		velocity.z = 0.0
 	
-	mesh_instance_3d.mesh.height = collision_shape_3d.shape.height
+	mesh.mesh.height = collision_shape.shape.height
 	
 	move_and_slide()
 
 func _input(event: InputEvent) -> void:
-	if not movement_disabled and event is InputEventMouseMotion:
-		rotation.y -= event.relative.x * CAM_SENS
-		spring_arm.rotation.x -= event.relative.y * CAM_SENS
-		spring_arm.rotation.x = clamp(spring_arm.rotation.x, -PI/4, PI/3)
-		
+	if not movement_disabled:
+		if event is InputEventMouseButton and not locked_cam:
+			if event.button_index == MOUSE_BUTTON_RIGHT:
+				is_dragging = not is_dragging
+				get_viewport().set_input_as_handled()
+		if event is InputEventMouseMotion:
+			if locked_cam:
+				spring_arm.rotation.y -= event.relative.x * CAM_SENS
+				spring_arm.rotation.x -= event.relative.y * CAM_SENS
+				spring_arm.rotation.x = clamp(spring_arm.rotation.x, -PI/4, PI/3)
+			elif is_dragging:
+				spring_arm.rotation.y -= event.relative.x * CAM_SENS
+				spring_arm.rotation.x -= event.relative.y * CAM_SENS
+				spring_arm.rotation.x = clamp(spring_arm.rotation.x, -PI/4, PI/3)
+	
 	if event.is_action_pressed("ui_cancel"):
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	
 	if event.is_action_pressed("left_click"):
-		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and locked_cam:
 			if not map.visible:
 				Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 				get_viewport().set_input_as_handled()
